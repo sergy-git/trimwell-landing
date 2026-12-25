@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TrimWell — make every developer's AI budget go further</title>
-<meta name="description" content="TrimWell is a VS Code extension that trims what your team sends to the AI model, locally, so each developer's AI budget covers more work. Pilot program open.">
-<meta property="og:title" content="TrimWell — make every developer's AI budget go further">
-<meta property="og:description" content="TrimWell is a VS Code extension that trims what your team sends to the AI model, locally, so each developer's AI budget covers more work. Pilot program open.">
+<title>TrimWell — do more with your AI budget</title>
+<meta name="description" content="Our target: at least 10% fewer AI credits on your team's coding tasks, with the same models and the same way of working. Pilot program open.">
+<meta property="og:title" content="TrimWell — do more with your AI budget">
+<meta property="og:description" content="Our target: at least 10% fewer AI credits on your team's coding tasks, with the same models and the same way of working. Pilot program open.">
 <meta property="og:type" content="website">
 <!-- PREVIEW BUILD: remove the next line when this becomes the public site -->
 <meta name="robots" content="noindex, nofollow">
@@ -14,8 +14,45 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#F7F7F4}
+h2{line-height:1.2}
 a{color:#0F6E66}a:hover{color:#0A4F49}
 input,select,textarea{font:inherit}
+
+/* Hero carousel: product views redrawn in HTML, so they stay sharp at any size */
+.tw-show{margin:0;min-width:0;background:#16181D;color:#E8E8E3;border-radius:14px;padding:20px 24px;box-shadow:0 24px 48px -24px rgba(22,24,29,0.45);overflow:hidden}
+.tw-slides{display:grid}
+.tw-slide{grid-area:1/1;min-width:0;display:flex;flex-direction:column;gap:18px;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.tw-slide.is-active{opacity:1;visibility:visible}
+.tw-slide h2{margin:0;font-size:25px;line-height:1.2;letter-spacing:-0.015em;color:#FFFFFF}
+.tw-note{margin:auto 0 0;font-size:13px;line-height:1.5;color:#A4A9B2}
+.tw-fold{width:14px;height:14px;flex:none;color:#7FD6C9}
+.tw-save{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:end}
+.tw-save b{font-size:34px;line-height:1;letter-spacing:-0.02em;color:#7FD6C9}
+.tw-track{grid-column:1/-1;height:12px;border-radius:6px;background:repeating-linear-gradient(135deg,#3A3F49 0 4px,#23262D 4px 8px);overflow:hidden}
+.tw-track i{display:block;height:100%;background:#7FD6C9;border-radius:6px 0 0 6px}
+.tw-panel{background:#1F2228;border:1px solid #343842;border-radius:10px;overflow:hidden;font-size:15px}
+.tw-tabs{display:flex;gap:8px;padding:10px 12px;border-bottom:1px solid #343842;color:#A4A9B2}
+.tw-tabs span{padding:5px 12px;border-radius:6px}
+.tw-tabs .on{background:#343842;color:#FFFFFF;font-weight:600}
+.tw-row{display:flex;align-items:center;gap:10px;margin:4px 8px;padding:9px 10px;border-radius:6px;border:1px solid transparent}
+.tw-row.on{background:#163330;border-color:#7FD6C9;color:#FFFFFF;font-weight:600}
+.tw-row em{margin-left:auto;font-style:normal;font-weight:400;font-size:13px;color:#7FD6C9}
+.tw-ask{padding:18px 16px 14px;display:flex;flex-direction:column;gap:22px}
+.tw-ask p{margin:0}
+.tw-model{display:flex;align-items:center;gap:8px;font-size:14px;color:#C2C6CD}
+.tw-bar{display:flex;justify-content:flex-end;align-items:center;gap:10px;padding:14px 16px;background:#16181D;border-top:1px solid #343842}
+.tw-bar span{display:inline-flex;align-items:center;gap:10px;padding:6px 14px;border:1.5px solid #7FD6C9;border-radius:8px;font-size:30px;font-weight:700;line-height:1.1;color:#7FD6C9}
+.tw-bar .tw-fold{width:22px;height:22px}
+.tw-ctl{display:flex;align-items:center;justify-content:space-between;margin-top:14px;border-top:1px solid #2E3138;padding-top:8px}
+.tw-ctl div{display:flex}
+.tw-ctl button{min-width:44px;min-height:44px;padding:0;border:0;background:none;color:#C2C6CD;font:inherit;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.tw-ctl button:hover{color:#FFFFFF}
+.tw-ctl button:focus-visible{outline:2px solid #7FD6C9;outline-offset:-4px;border-radius:8px}
+.tw-dot::before{content:"";width:22px;height:6px;border-radius:3px;background:#4A4E57}
+.tw-dot[aria-current=true]::before{background:#7FD6C9}
+@media (prefers-reduced-motion: reduce){.tw-slide{transition:none}html{scroll-behavior:auto}}
+/* Budget calculator */
+.tw-in{width:100%;min-height:48px;padding:10px 12px;border:1.5px solid #C9C9C1;border-radius:8px;background:#FFFFFF;color:#16181D;box-sizing:border-box}
 </style>
 <style>html{scroll-behavior:smooth}</style>
 </head>
@@ -32,7 +69,7 @@ TrimWell
 <div style="display: flex; flex-wrap: wrap; gap: 6px 24px; flex: 1 1 auto; font-size: 15px">
 <a href="#results" style="color: #3A3F47; text-decoration: none; padding: 10px 0">Results</a>
 <a href="#managers" style="color: #3A3F47; text-decoration: none; padding: 10px 0">For engineering leaders</a>
-<a href="#how" style="color: #3A3F47; text-decoration: none; padding: 10px 0">How it works</a>
+<a href="#start" style="color: #3A3F47; text-decoration: none; padding: 10px 0">How to start</a>
 <a href="#privacy" style="color: #3A3F47; text-decoration: none; padding: 10px 0">Privacy</a>
 <a href="#faq" style="color: #3A3F47; text-decoration: none; padding: 10px 0">FAQ</a>
 </div>
@@ -40,12 +77,13 @@ TrimWell
 </nav>
 </header>
 
-<!-- HERO (message A: capacity) -->
+<!-- HERO (message A: capacity, spoken to "you") -->
 <section id="top" style="max-width: 1120px; margin: 0 auto; padding: 88px 24px 72px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 56px; align-items: center">
 <div style="display: flex; flex-direction: column; gap: 24px">
 <span style="align-self: flex-start; font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; color: #8A4B0F; background: #FBEBD7; padding: 6px 12px; border-radius: 999px">Early access · pilot program open</span>
-<h1 style="margin: 0; font-size: clamp(36px, 5vw, 58px); line-height: 1.06; letter-spacing: -0.025em; font-weight: 700">Make every developer's AI budget go further.</h1>
-<p style="margin: 0; font-size: 19px; color: #3A3F47; max-width: 540px">TrimWell trims what your team sends to the AI model — locally, inside VS Code — so the same monthly allowance covers more work. Your code and the model's replies stay untouched.</p>
+<h1 style="margin: 0; font-size: clamp(36px, 5vw, 58px); line-height: 1.06; letter-spacing: -0.025em; font-weight: 700">Do more with your AI budget.</h1>
+<p style="margin: 0; font-size: 19px; color: #3A3F47; max-width: 540px">Keep your models and your way of working. <strong style="color: #0F6E66">Our target for your team: at least 10% fewer AI credits</strong> on coding tasks with Claude models. Try it free and check it on your own usage report.</p>
+<p style="margin: 0; font-size: 16px; color: #3A3F47; max-width: 540px"><strong style="color: #16181D">Works in VS Code,</strong> your development environment. Claude Code and others are coming up.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
 <a href="#pilot" style="background: #0F6E66; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 14px 24px; border-radius: 8px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Apply for the pilot</a>
 <a href="#results" style="color: #16181D; text-decoration: none; font-weight: 600; padding: 14px 24px; border-radius: 8px; border: 1.5px solid #C9C9C1; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">See the results</a>
@@ -53,18 +91,39 @@ TrimWell
 <p style="margin: 0; font-size: 14px; color: #555A63">Works with GitHub Copilot Chat in VS Code. Not affiliated with GitHub or Microsoft.</p>
 </div>
 
-<figure aria-label="Illustration: a prompt before and after trimming" style="margin: 0; background: #16181D; color: #E8E8E3; border-radius: 14px; padding: 24px; font-family: 'IBM Plex Mono', monospace; font-size: 14px; line-height: 1.7; box-shadow: 0 24px 48px -24px rgba(22,24,29,0.45)">
-<div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: #A4A9B2; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; padding-bottom: 14px; border-bottom: 1px solid #2E3138">
-<span>outgoing prompt</span><span>illustration</span>
+<!-- To change the rotation speed, edit data-pace (milliseconds). -->
+<figure class="tw-show" id="showcase" data-pace="6000" role="group" aria-roledescription="carousel" aria-label="What you see with TrimWell">
+<div class="tw-slides">
+<div class="tw-slide is-active">
+<h2>Same tasks, more budget left</h2>
+<div class="tw-save"><span>Claude Opus 5.5</span><b>12%+</b><div class="tw-track"><i style="width: 88%"></i></div></div>
+<div class="tw-save"><span>Claude Sonnet 5.5</span><b>10%+</b><div class="tw-track"><i style="width: 90%"></i></div></div>
+<div class="tw-save"><span>Claude Haiku 5.5</span><b>15%+</b><div class="tw-track"><i style="width: 85%"></i></div></div>
+<p class="tw-note">Our pilot targets: AI credits saved on coding tasks. The striped part is what you keep.</p>
 </div>
-<p style="margin: 16px 0 0">Could you <span style="text-decoration: line-through; color: #8C919A">please</span> refactor <span style="text-decoration: line-through; color: #8C919A">the</span> parser so <span style="text-decoration: line-through; color: #8C919A">that</span> it does <strong style="color: #7FD6C9; font-weight: 500">not</strong> allocate <span style="text-decoration: line-through; color: #8C919A">in the</span> hot loop:</p>
-<div style="margin: 14px 0 0; background: #23262D; border-radius: 8px; padding: 14px 16px; white-space: pre; overflow-x: auto; color: #E8E8E3">def parse(buf):
-    for line in buf.splitlines():
-        yield Token(line)</div>
-<div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 12px; color: #C2C6CD">
-<span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 10px; height: 2px; background: #8C919A"></span>filler removed</span>
-<span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; background: #7FD6C9"></span>negations always kept</span>
-<span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 2px; background: #23262D; outline: 1px solid #4A4E57"></span>code passed through byte-for-byte</span>
+<div class="tw-slide">
+<h2>The models you already use</h2>
+<div class="tw-panel">
+<div class="tw-tabs"><span>Your models</span><span class="on">TrimWell</span></div>
+<div class="tw-row on"><svg class="tw-fold" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l4 4 4-4M4 14l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Claude Opus 5.5</span><em>Selected</em></div>
+<div class="tw-row"><svg class="tw-fold" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l4 4 4-4M4 14l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Claude Sonnet 5.5</span></div>
+<div class="tw-row"><svg class="tw-fold" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l4 4 4-4M4 14l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Claude Haiku 5.5</span></div>
+<div class="tw-row"><svg class="tw-fold" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l4 4 4-4M4 14l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>GPT-6 Sol</span></div>
+</div>
+<p class="tw-note">Pick a model from the TrimWell list in your chat. Redrawn and simplified from the product.</p>
+</div>
+<div class="tw-slide">
+<h2>See it work on every request</h2>
+<div class="tw-panel">
+<div class="tw-ask"><p style="color: #A4A9B2">Describe what to build</p><div class="tw-model"><svg class="tw-fold" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l4 4 4-4M4 14l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>Claude Sonnet 5.5</div></div>
+<div class="tw-bar"><span><svg class="tw-fold" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l4 4 4-4M4 14l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>−11%</span></div>
+</div>
+<p class="tw-note">The VS Code status bar shows how much smaller your last request was. This is an estimate of request size, not billed credits. Redrawn and simplified from the product.</p>
+</div>
+</div>
+<div class="tw-ctl">
+<div><button type="button" class="tw-dot" aria-label="Show view 1 of 3" aria-current="true"></button><button type="button" class="tw-dot" aria-label="Show view 2 of 3"></button><button type="button" class="tw-dot" aria-label="Show view 3 of 3"></button></div>
+<button type="button" id="tw-toggle">Pause</button>
 </div>
 </figure>
 </section>
@@ -73,8 +132,8 @@ TrimWell
 <section aria-labelledby="problem-h" style="background: #FFFFFF; border-top: 1px solid #E2E2DC; border-bottom: 1px solid #E2E2DC">
 <div style="max-width: 1120px; margin: 0 auto; padding: 48px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 32px">
 <div>
-<h2 id="problem-h" style="margin: 0 0 8px; font-size: 22px; letter-spacing: -0.01em">The monthly AI limit arrives early</h2>
-<p style="margin: 0; color: #3A3F47">Agent mode and stronger models use credits fast.</p>
+<h2 id="problem-h" style="margin: 0 0 8px; font-size: 22px; letter-spacing: -0.01em">Your monthly AI limit arrives early</h2>
+<p style="margin: 0; color: #3A3F47">Agent mode and stronger models use credits fast. TrimWell makes them last.</p>
 </div>
 <div>
 <p style="margin: 0 0 6px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #555A63; text-transform: uppercase; letter-spacing: 0.05em">1 · Fixed allowance</p>
@@ -91,90 +150,60 @@ TrimWell
 </div>
 </section>
 
-<!-- RESULTS (message C, example) -->
+<!-- RESULTS. Tiles = pilot TARGETS (the report's expected-at-scale figures), so keep the word "target" beside them. Proof band = measured. Source: e2e-report-2026-12-05 (v0.1.21). More work = s / (1 - s). -->
 <section id="results" aria-labelledby="results-h" style="max-width: 1120px; margin: 0 auto; padding: 96px 24px">
-<span style="display: inline-block; font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; color: #8A4B0F; background: #FBEBD7; padding: 6px 12px; border-radius: 999px; margin-bottom: 20px">Example result · Claude Haiku 5.5 · internal benchmark</span>
-<h2 id="results-h" style="margin: 0 0 12px; font-size: clamp(28px, 3.4vw, 40px); letter-spacing: -0.02em; max-width: 820px">About 14% more work from the same AI budget</h2>
-<p style="margin: 0 0 40px; color: #3A3F47; max-width: 720px">The same coding tasks, run with and without TrimWell, comparing billed AI credits per completed task. All tasks passed the same acceptance tests in both arms.</p>
+<h2 id="results-h" style="margin: 0 0 12px; font-size: clamp(28px, 3.4vw, 40px); letter-spacing: -0.02em; max-width: 820px">Our target: at least 10% fewer AI credits on your coding tasks</h2>
+<p style="margin: 0 0 40px; color: #3A3F47; max-width: 720px">These are the savings we aim to deliver in your pilot, by model. You check them on your own usage report.</p>
 
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px; margin-bottom: 40px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; margin-bottom: 16px">
 <div style="background: #FFFFFF; border: 1px solid #E2E2DC; border-radius: 12px; padding: 24px">
-<p style="margin: 0 0 4px; font-size: 14px; color: #555A63">Lower cost per task</p>
-<p style="margin: 0; font-size: 40px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1">3–20%</p>
-<p style="margin: 6px 0 0; font-size: 14px; color: #555A63">range across five coding tasks</p>
-</div>
-<div style="background: #FFFFFF; border: 1px solid #E2E2DC; border-radius: 12px; padding: 24px">
-<p style="margin: 0 0 4px; font-size: 14px; color: #555A63">Average saving</p>
-<p style="margin: 0; font-size: 40px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; color: #0F6E66">≈13%</p>
-<p style="margin: 6px 0 0; font-size: 14px; color: #555A63">mean of the five tasks</p>
+<p style="margin: 0 0 4px; font-size: 15px; font-weight: 600">Claude Opus 5.5 · pilot target</p>
+<p style="margin: 0; color: #0F6E66; font-weight: 700"><span style="font-size: 17px">at least</span> <span style="font-size: 52px; letter-spacing: -0.02em; line-height: 1.1">12%</span></p>
+<p style="margin: 6px 0 0; font-size: 15px; color: #3A3F47">fewer AI credits on coding tasks</p>
+<p style="margin: 6px 0 0; font-size: 15px; color: #3A3F47">That is 14% more work from the same budget</p>
 </div>
 <div style="background: #FFFFFF; border: 1px solid #E2E2DC; border-radius: 12px; padding: 24px">
-<p style="margin: 0 0 4px; font-size: 14px; color: #555A63">More work from the same budget</p>
-<p style="margin: 0; font-size: 40px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1">≈14%</p>
-<p style="margin: 6px 0 0; font-size: 14px; color: #555A63">a 13% saving buys 1 ÷ 0.87 ≈ 1.14× the work</p>
+<p style="margin: 0 0 4px; font-size: 15px; font-weight: 600">Claude Sonnet 5.5 · pilot target</p>
+<p style="margin: 0; color: #0F6E66; font-weight: 700"><span style="font-size: 17px">at least</span> <span style="font-size: 52px; letter-spacing: -0.02em; line-height: 1.1">10%</span></p>
+<p style="margin: 6px 0 0; font-size: 15px; color: #3A3F47">fewer AI credits on coding tasks</p>
+<p style="margin: 6px 0 0; font-size: 15px; color: #3A3F47">That is 11% more work from the same budget</p>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E2E2DC; border-radius: 12px; padding: 24px">
+<p style="margin: 0 0 4px; font-size: 15px; font-weight: 600">Claude Haiku 5.5 · pilot target</p>
+<p style="margin: 0; color: #0F6E66; font-weight: 700"><span style="font-size: 17px">at least</span> <span style="font-size: 52px; letter-spacing: -0.02em; line-height: 1.1">15%</span></p>
+<p style="margin: 6px 0 0; font-size: 15px; color: #3A3F47">fewer AI credits on coding tasks</p>
+<p style="margin: 6px 0 0; font-size: 15px; color: #3A3F47">That is 18% more work from the same budget</p>
 </div>
 </div>
 
-<figure aria-labelledby="chart-cap" style="margin: 0; background: #FFFFFF; border: 1px solid #E2E2DC; border-radius: 14px; padding: 28px">
-<figcaption id="chart-cap" style="font-weight: 600; margin-bottom: 20px">Cost saving per task with TrimWell (Claude Haiku 5.5)</figcaption>
-<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="background: #16181D; color: #FFFFFF; border-radius: 14px; padding: 28px">
+<h3 style="margin: 0 0 20px; font-size: 19px">What our benchmark already shows</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 24px">
+<div><strong style="display: block; font-size: 30px; line-height: 1.2; letter-spacing: -0.02em; color: #7FD6C9">15% fewer credits</strong><span style="color: #C2C6CD; font-size: 15px">measured on Opus 5.5, our most expensive test model. Haiku 5.5 also measured 15%.</span></div>
+<div><strong style="display: block; font-size: 30px; line-height: 1.2; letter-spacing: -0.02em; color: #7FD6C9">Same quality on Opus</strong><span style="color: #C2C6CD; font-size: 15px">In blind review, exactly as many tasks passed with TrimWell as without.</span></div>
+<div><strong style="display: block; font-size: 30px; line-height: 1.2; letter-spacing: -0.02em; color: #7FD6C9">About 675 coding runs</strong><span style="color: #C2C6CD; font-size: 15px">Real agent tasks, compared by the AI credits they used.</span></div>
+</div>
+<p style="margin: 20px 0 0; font-size: 14px; color: #A4A9B2">Internal results on TrimWell's strongest setting. Targets are goals, not results; we are still confirming Sonnet. <a href="method.html" style="color: #7FD6C9; font-weight: 600">How we measured →</a></p>
+</div>
+</section>
 
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px">
-<span style="flex: 0 1 250px; font-size: 15px">Implement protocol from spec · C#</span>
-<div style="flex: 1 1 280px; position: relative; height: 28px; background: #F0F0EB; border-radius: 6px">
-<div style="width: 80.4%; height: 100%; background: #0F6E66; border-radius: 6px"></div>
-<div aria-hidden="true" style="position: absolute; left: 50.6%; top: -4px; bottom: -4px; border-left: 2px dashed #16181D"></div>
+<!-- BUDGET CALCULATOR: plain arithmetic, developers x monthly spend x 10% -->
+<section id="value" aria-labelledby="value-h" style="background: #FFFFFF; border-top: 1px solid #E2E2DC">
+<div style="max-width: 1120px; margin: 0 auto; padding: 72px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 40px 56px; align-items: center">
+<div>
+<h2 id="value-h" style="margin: 0 0 12px; font-size: clamp(28px, 3.4vw, 40px); letter-spacing: -0.02em">What is 10% worth to you?</h2>
+<p style="margin: 0 0 24px; color: #3A3F47">Enter your numbers. Use what your team spends on AI credits for coding, not seat licences.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="c-devs" style="font-size: 14px; font-weight: 600">Developers</label><input id="c-devs" type="number" min="1" value="50" inputmode="numeric" class="tw-in"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="c-spend" style="font-size: 14px; font-weight: 600">AI spend each, $ per month</label><input id="c-spend" type="number" min="1" value="200" inputmode="numeric" class="tw-in"></div>
 </div>
-<span style="flex: 0 0 56px; font-family: 'IBM Plex Mono', monospace; font-size: 15px; text-align: right">20.1%</span>
 </div>
-
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px">
-<span style="flex: 0 1 250px; font-size: 15px">Bug hunt · TypeScript</span>
-<div style="flex: 1 1 280px; position: relative; height: 28px; background: #F0F0EB; border-radius: 6px">
-<div style="width: 63.6%; height: 100%; background: #0F6E66; border-radius: 6px"></div>
-<div aria-hidden="true" style="position: absolute; left: 50.6%; top: -4px; bottom: -4px; border-left: 2px dashed #16181D"></div>
+<div aria-live="polite" style="background: #ECEDE7; border-radius: 14px; padding: 28px 32px">
+<p style="margin: 0; font-size: 15px; color: #3A3F47">At our 10% target</p>
+<p style="margin: 4px 0; font-size: clamp(38px, 5vw, 54px); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; color: #0F6E66"><span id="c-year">$12,000</span></p>
+<p style="margin: 0; color: #3A3F47">of AI budget freed per year, or <strong id="c-month">$1,000</strong> every month.</p>
+<p style="margin: 12px 0 0; font-size: 14px; color: #555A63">An example, not a quote. It becomes a lower bill where you pay for credits beyond your plan.</p>
 </div>
-<span style="flex: 0 0 56px; font-family: 'IBM Plex Mono', monospace; font-size: 15px; text-align: right">15.9%</span>
-</div>
-
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px">
-<span style="flex: 0 1 250px; font-size: 15px">Algorithm from scratch · Python</span>
-<div style="flex: 1 1 280px; position: relative; height: 28px; background: #F0F0EB; border-radius: 6px">
-<div style="width: 56.4%; height: 100%; background: #0F6E66; border-radius: 6px"></div>
-<div aria-hidden="true" style="position: absolute; left: 50.6%; top: -4px; bottom: -4px; border-left: 2px dashed #16181D"></div>
-</div>
-<span style="flex: 0 0 56px; font-family: 'IBM Plex Mono', monospace; font-size: 15px; text-align: right">14.1%</span>
-</div>
-
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px">
-<span style="flex: 0 1 250px; font-size: 15px">Port Python → Rust</span>
-<div style="flex: 1 1 280px; position: relative; height: 28px; background: #F0F0EB; border-radius: 6px">
-<div style="width: 38.8%; height: 100%; background: #0F6E66; border-radius: 6px"></div>
-<div aria-hidden="true" style="position: absolute; left: 50.6%; top: -4px; bottom: -4px; border-left: 2px dashed #16181D"></div>
-</div>
-<span style="flex: 0 0 56px; font-family: 'IBM Plex Mono', monospace; font-size: 15px; text-align: right">9.7%</span>
-</div>
-
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px">
-<span style="flex: 0 1 250px; font-size: 15px">Add a feature · C++</span>
-<div style="flex: 1 1 280px; position: relative; height: 28px; background: #F0F0EB; border-radius: 6px">
-<div style="width: 13.6%; height: 100%; background: #0F6E66; border-radius: 6px"></div>
-<div aria-hidden="true" style="position: absolute; left: 50.6%; top: -4px; bottom: -4px; border-left: 2px dashed #16181D"></div>
-</div>
-<span style="flex: 0 0 56px; font-family: 'IBM Plex Mono', monospace; font-size: 15px; text-align: right">3.4%</span>
-</div>
-
-</div>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 20px; font-size: 13px; color: #555A63">
-<span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 0; height: 16px; border-left: 2px dashed #16181D"></span>Average 12.6% · scale 0–25%</span>
-<span>About 600 paired runs, two batches · mean credits per run</span>
-</div>
-</figure>
-
-<div style="margin-top: 24px; background: #FBF4EA; border: 1px solid #EBD6B8; border-radius: 12px; padding: 20px 24px; display: flex; flex-direction: column; gap: 8px">
-<p style="margin: 0; font-weight: 600">Your results will depend on the model your team uses.</p>
-<p style="margin: 0; color: #3A3F47">These numbers are from Claude Haiku 5.5. Testing on Sonnet and Opus — the models most teams use daily — is in progress; the first Sonnet batch is not yet conclusive. The pilot measures the saving on your own billing. A web-research task is left out of this chart: it saved more on Haiku because of a price tier that other models don't have.</p>
-<a href="[LINK TO BENCHMARK METHOD]" style="font-size: 15px; font-weight: 600; padding: 10px 0; align-self: flex-start">How we measured →</a>
 </div>
 </section>
 
@@ -197,31 +226,31 @@ TrimWell
 </li>
 <li style="background: #FFFFFF; border: 1px solid #DADAD2; border-radius: 12px; padding: 20px 24px">
 <strong style="display: block; margin-bottom: 4px">Nothing new to operate</strong>
-<span style="color: #3A3F47">A VS Code extension. No proxy, no new accounts, no change to your Copilot policies or budgets.</span>
+<span style="color: #3A3F47">A VS Code extension. No proxy, no change to your Copilot policies or budgets.</span>
 </li>
 </ul>
 </div>
 </section>
 
-<!-- HOW IT WORKS -->
-<section id="how" aria-labelledby="how-h" style="max-width: 1120px; margin: 0 auto; padding: 96px 24px">
-<h2 id="how-h" style="margin: 0 0 12px; font-size: clamp(28px, 3.4vw, 40px); letter-spacing: -0.02em">How it works</h2>
-<p style="margin: 0 0 48px; color: #3A3F47; max-width: 640px">No proxy, no new account, no change to how you work. You pick a model and keep coding.</p>
+<!-- HOW TO START -->
+<section id="start" aria-labelledby="start-h" style="max-width: 1120px; margin: 0 auto; padding: 96px 24px">
+<h2 id="start-h" style="margin: 0 0 12px; font-size: clamp(28px, 3.4vw, 40px); letter-spacing: -0.02em">How to start</h2>
+<p style="margin: 0 0 48px; color: #3A3F47; max-width: 640px">Three steps, then you work the way you do today.</p>
 <ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px">
 <li style="background: #FFFFFF; border: 1px solid #E2E2DC; border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
-<span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #0F6E66; font-weight: 500">01</span>
-<h3 style="margin: 0; font-size: 20px">Pick the trimmed model</h3>
-<p style="margin: 0; color: #3A3F47">Every model you already have appears a second time in the chat picker, marked “(compressed)”.</p>
+<span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 8px; background: #0F6E66; color: #FFFFFF; font-weight: 600; display: inline-flex; align-items: center; justify-content: center">1</span>
+<h3 style="margin: 0; font-size: 21px">Install</h3>
+<p style="margin: 0; color: #3A3F47">Add TrimWell to VS Code and enter your pilot key. We help you with the setup.</p>
 </li>
 <li style="background: #FFFFFF; border: 1px solid #E2E2DC; border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
-<span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #0F6E66; font-weight: 500">02</span>
-<h3 style="margin: 0; font-size: 20px">We trim locally</h3>
-<p style="margin: 0; color: #3A3F47">Your prompt, instructions and tool descriptions are trimmed on your machine. The same input always trims the same way, which keeps the model's prompt cache effective.</p>
+<span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 8px; background: #0F6E66; color: #FFFFFF; font-weight: 600; display: inline-flex; align-items: center; justify-content: center">2</span>
+<h3 style="margin: 0; font-size: 21px">Select your model</h3>
+<p style="margin: 0; color: #3A3F47">Turn on the TrimWell models once in Manage Models, then pick yours in the chat.</p>
 </li>
 <li style="background: #FFFFFF; border: 1px solid #E2E2DC; border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
-<span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #0F6E66; font-weight: 500">03</span>
-<h3 style="margin: 0; font-size: 20px">The reply comes back untouched</h3>
-<p style="margin: 0; color: #3A3F47">The request goes to the model you chose, on your own subscription. The answer streams back exactly as the model wrote it.</p>
+<span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 8px; background: #0F6E66; color: #FFFFFF; font-weight: 600; display: inline-flex; align-items: center; justify-content: center">3</span>
+<h3 style="margin: 0; font-size: 21px">Start saving</h3>
+<p style="margin: 0; color: #3A3F47">Chat, code and run agents as usual. Your AI budget covers more of it.</p>
 </li>
 </ol>
 </section>
@@ -231,13 +260,12 @@ TrimWell
 <div style="max-width: 1120px; margin: 0 auto; padding: 96px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 48px">
 <div>
 <h2 id="untouched-h" style="margin: 0 0 16px; font-size: clamp(28px, 3.4vw, 40px); letter-spacing: -0.02em; color: #FFFFFF">What we never change</h2>
-<p style="margin: 0; color: #C2C6CD">Trimming is only worth it if you can trust it. These are hard rules in the code, covered by tests.</p>
+<p style="margin: 0; color: #C2C6CD">A saving is only worth it if you can trust the result.</p>
 </div>
 <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0">
-<li style="display: flex; gap: 16px; padding: 18px 0; border-bottom: 1px solid #2E3138"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12l5 5 9-10" fill="none" stroke="#7FD6C9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span><strong style="color: #FFFFFF">Your code blocks.</strong> Fenced code and inline code in your messages are passed through byte-for-byte, indentation included. TrimWell never edits your files.</span></li>
-<li style="display: flex; gap: 16px; padding: 18px 0; border-bottom: 1px solid #2E3138"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12l5 5 9-10" fill="none" stroke="#7FD6C9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span><strong style="color: #FFFFFF">The model's answers.</strong> Replies and earlier assistant turns are never modified.</span></li>
-<li style="display: flex; gap: 16px; padding: 18px 0; border-bottom: 1px solid #2E3138"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12l5 5 9-10" fill="none" stroke="#7FD6C9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span><strong style="color: #FFFFFF">Agent tools.</strong> Tool names, parameter keys and allowed values stay exactly as defined.</span></li>
-<li style="display: flex; gap: 16px; padding: 18px 0"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12l5 5 9-10" fill="none" stroke="#7FD6C9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span><strong style="color: #FFFFFF">Meaning.</strong> “Not”, “never”, “no” and other negations are never removed.</span></li>
+<li style="display: flex; gap: 16px; padding: 18px 0; border-bottom: 1px solid #2E3138"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12l5 5 9-10" fill="none" stroke="#7FD6C9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span><strong style="color: #FFFFFF">Your files.</strong> TrimWell never edits them. Code blocks and inline code in your messages go through byte-for-byte.</span></li>
+<li style="display: flex; gap: 16px; padding: 18px 0; border-bottom: 1px solid #2E3138"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12l5 5 9-10" fill="none" stroke="#7FD6C9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span><strong style="color: #FFFFFF">The model's answers.</strong> We never rewrite the text of a reply. TrimWell asks the model to be brief, so answers can be shorter.</span></li>
+<li style="display: flex; gap: 16px; padding: 18px 0"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12l5 5 9-10" fill="none" stroke="#7FD6C9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span><strong style="color: #FFFFFF">Your meaning.</strong> “Not”, “never” and “no” always stay in.</span></li>
 </ul>
 </div>
 </section>
@@ -245,12 +273,12 @@ TrimWell
 <!-- PRIVACY -->
 <section id="privacy" aria-labelledby="privacy-h" style="max-width: 1120px; margin: 0 auto; padding: 96px 24px">
 <h2 id="privacy-h" style="margin: 0 0 12px; font-size: clamp(28px, 3.4vw, 40px); letter-spacing: -0.02em">Your prompts stay between you and your model</h2>
-<p style="margin: 0 0 48px; color: #3A3F47; max-width: 680px">TrimWell has no server in the request path. Nothing you type is sent to us.</p>
+<p style="margin: 0 0 48px; color: #3A3F47; max-width: 680px">Your requests never pass through our servers. Nothing you type is sent to us.</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 32px">
 <div style="display: flex; flex-direction: column; gap: 10px">
 <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2" fill="none" stroke="#16181D" stroke-width="1.8"></rect><path d="M8 21h8M12 17v4" stroke="#16181D" stroke-width="1.8" stroke-linecap="round"></path></svg>
 <h3 style="margin: 0; font-size: 18px">100% local processing</h3>
-<p style="margin: 0; color: #3A3F47">Trimming runs inside VS Code on your machine. Prompt content goes only to the model you selected.</p>
+<p style="margin: 0; color: #3A3F47">TrimWell runs inside VS Code on your machine. Prompt content goes only to the model you selected.</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px">
 <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2" fill="none" stroke="#16181D" stroke-width="1.8"></rect><path d="M8 10V7a4 4 0 018 0v3" fill="none" stroke="#16181D" stroke-width="1.8"></path></svg>
@@ -259,8 +287,13 @@ TrimWell
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px">
 <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2" fill="none" stroke="#16181D" stroke-width="1.8" stroke-linecap="round"></path></svg>
-<h3 style="margin: 0; font-size: 18px">Telemetry off by default</h3>
-<p style="margin: 0; color: #3A3F47">If you opt in, we receive token counts and settings only — never prompt text, file contents, paths or user identifiers.</p>
+<h3 style="margin: 0; font-size: 18px">Usage sharing is your choice</h3>
+<p style="margin: 0; color: #3A3F47">It is off by default. Turn it on and we use the counts to check your savings and improve TrimWell. We receive token counts, model, settings and version, linked to a random install ID and your licence key. Never prompts, code or file paths.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4" fill="none" stroke="#16181D" stroke-width="1.8"></circle><path d="M11 12l8-8M16 7l3 3" fill="none" stroke="#16181D" stroke-width="1.8" stroke-linecap="round"></path></svg>
+<h3 style="margin: 0; font-size: 18px">A simple licence check</h3>
+<p style="margin: 0; color: #3A3F47">Every few days TrimWell confirms your licence with our server. It sends your licence key and a scrambled machine ID, nothing about your work.</p>
 </div>
 </div>
 </section>
@@ -277,6 +310,7 @@ TrimWell
 <li>Free use during the pilot (2–4 weeks)</li>
 <li>A before/after report: AI credits per developer and per model, and budget requests</li>
 <li>Direct line to the engineers who build it</li>
+<li><strong style="color: #16181D">Share usage counts, get more:</strong> an early savings estimate halfway through, and settings tuned to your team. Optional, and never your prompts or code</li>
 </ul>
 </div>
 <div>
@@ -288,7 +322,7 @@ TrimWell
 </ul>
 </div>
 <div style="background: #FFFFFF; border: 1px solid #DADAD2; border-radius: 10px; padding: 18px 20px; font-size: 15px; color: #3A3F47">
-<strong style="color: #16181D">Requirements:</strong> VS Code (Stable), your own GitHub Copilot subscription. [ONBOARDING STEP — add “enable in Chat: Manage Language Models” here if T1a confirms it is needed.]
+<strong style="color: #16181D">Requirements:</strong> VS Code 1.104 or newer and your own GitHub Copilot subscription. Setup includes a one-time VS Code launch setting and turning on the TrimWell models in Manage Models. We walk you through both.
 </div>
 </div>
 
@@ -326,7 +360,7 @@ TrimWell
 <textarea id="f-use" name="usage" rows="3" placeholder="e.g. agent mode, mostly refactoring" style="padding: 10px 12px; border: 1.5px solid #C9C9C1; border-radius: 8px; background: #FFFFFF; color: #16181D; resize: vertical; box-sizing: border-box"></textarea>
 </div>
 <button type="submit" style="background: #0F6E66; color: #FFFFFF; border: 0; font-weight: 600; font-size: 16px; padding: 14px 24px; border-radius: 8px; min-height: 48px; cursor: pointer">Apply for the pilot</button>
-<p style="margin: 0; font-size: 13px; color: #555A63">We reply within two business days. We use your details only to run the pilot — see our <a href="[PRIVACY POLICY URL]">privacy policy</a>.</p>
+<p style="margin: 0; font-size: 13px; color: #555A63">We reply within two business days. We use your details only to run the pilot — see <a href="#privacy">how we handle data</a>.</p>
 </form>
 </div>
 </section>
@@ -337,23 +371,23 @@ TrimWell
 <div style="display: flex; flex-direction: column">
 <details open="" style="border-top: 1px solid #DADAD2; padding: 20px 0">
 <summary style="font-weight: 600; font-size: 18px; cursor: pointer">How much will we save?</summary>
-<p style="margin: 12px 0 0; color: #3A3F47">It depends on the model and the work. On Claude Haiku 5.5, coding tasks cost 3–20% less in our benchmark, about 13% on average. Sonnet and Opus are being tested now. The pilot measures it on your own usage report, so you see your number before you decide.</p>
+<p style="margin: 12px 0 0; color: #3A3F47">Our target is at least 10% fewer AI credits on coding tasks: at least 12% on Claude Opus 5.5, 10% on Sonnet 5.5 and 15% on Haiku 5.5. The pilot measures it on your own usage report, so you see your number before you decide. TrimWell is built for coding; for long web research on Sonnet, use your original model, because TrimWell can cost more there.</p>
 </details>
 <details style="border-top: 1px solid #DADAD2; padding: 20px 0">
-<summary style="font-weight: 600; font-size: 18px; cursor: pointer">Does it lower our Copilot seat cost?</summary>
-<p style="margin: 12px 0 0; color: #3A3F47">No. Seat licences are a fixed fee. TrimWell reduces the AI credits used by chat and agents, so developers stay within their budget longer and metered spend above the included credits goes down.</p>
+<summary style="font-weight: 600; font-size: 18px; cursor: pointer">Does it save money for the company, or only for the developer?</summary>
+<p style="margin: 12px 0 0; color: #3A3F47">Seat licences are a fixed fee, so they stay the same. <strong>The saving for your company is in AI credits.</strong> Each coding task is designed to use fewer of them, so you pay less for usage beyond your plan and approve fewer top-ups. If you stay within your included credits, your team gets more work from them.</p>
 </details>
 <details style="border-top: 1px solid #DADAD2; padding: 20px 0">
 <summary style="font-weight: 600; font-size: 18px; cursor: pointer">Does it change my code?</summary>
-<p style="margin: 12px 0 0; color: #3A3F47">TrimWell never edits your files — your assistant makes edits as usual. Code blocks and inline code in your messages are passed through unchanged; only surrounding prose such as instructions, explanations and tool descriptions is trimmed.</p>
+<p style="margin: 12px 0 0; color: #3A3F47">TrimWell never edits your files — your assistant makes edits as usual. Code blocks and inline code in your messages are passed through unchanged. When your assistant reads a file, the copy sent to the model may be trimmed; the file on your disk is not.</p>
 </details>
 <details style="border-top: 1px solid #DADAD2; padding: 20px 0">
 <summary style="font-weight: 600; font-size: 18px; cursor: pointer">Will answer quality drop?</summary>
-<p style="margin: 12px 0 0; color: #3A3F47">In our benchmark so far, tasks pass the same acceptance tests with and without TrimWell; the sample is still small, and the pilot extends it. [DEFAULT MODE — describe once decided.] You can switch back to the untrimmed model at any moment.</p>
+<p style="margin: 12px 0 0; color: #3A3F47">That is the one thing we won't trade for savings. In blind review on Claude Opus 5.5, exactly as many tasks passed with TrimWell as without, and our benchmark found no measurable quality loss on the other Claude models. Our goal is 100%: every task your model gets right on its own, it should get right with TrimWell. You can switch back to your original model at any moment.</p>
 </details>
 <details style="border-top: 1px solid #DADAD2; padding: 20px 0">
 <summary style="font-weight: 600; font-size: 18px; cursor: pointer">What leaves my machine?</summary>
-<p style="margin: 12px 0 0; color: #3A3F47">Only the trimmed request, sent to the model you picked. Optional telemetry sends token counts and settings — no prompt text, file contents or identifiers.</p>
+<p style="margin: 12px 0 0; color: #3A3F47">Your request goes only to the model you picked. We receive a periodic licence check (licence key and scrambled machine ID) and, only if you opt in, usage counts and settings. We never receive prompt text or file contents.</p>
 </details>
 <details style="border-top: 1px solid #DADAD2; border-bottom: 1px solid #DADAD2; padding: 20px 0">
 <summary style="font-weight: 600; font-size: 18px; cursor: pointer">Does it use our own Copilot subscription?</summary>
@@ -367,7 +401,7 @@ TrimWell
 <div style="background: #16181D; color: #FFFFFF; border-radius: 16px; padding: 48px 40px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
 <div style="flex: 1 1 420px">
 <h2 style="margin: 0 0 8px; font-size: clamp(24px, 3vw, 32px); letter-spacing: -0.02em">Make this month's AI budget last the whole month.</h2>
-<p style="margin: 0; color: #C2C6CD">We're onboarding a small number of teams at a time.</p>
+<p style="margin: 0; color: #C2C6CD">Free 2–4 week pilot. You see your own number before you decide.</p>
 </div>
 <a href="#pilot" style="background: #FFFFFF; color: #16181D; text-decoration: none; font-weight: 600; padding: 14px 24px; border-radius: 8px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Apply for the pilot</a>
 </div>
@@ -379,10 +413,11 @@ TrimWell
 <div style="display: flex; flex-direction: column; gap: 6px; max-width: 560px">
 <strong style="color: #16181D">TrimWell</strong>
 <span>TrimWell is not affiliated with, endorsed by or sponsored by GitHub, Inc. or Microsoft Corporation. GitHub Copilot is a trademark of GitHub, Inc.</span>
-<span>© 2026 [COMPANY LEGAL NAME]</span>
+<span>© 2026 TrimWell</span>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: flex-start">
-<a href="[PRIVACY POLICY URL]" style="color: #3A3F47; padding: 10px 0">Privacy policy</a>
+<a href="#privacy" style="color: #3A3F47; padding: 10px 0">Privacy</a>
+<a href="method.html" style="color: #3A3F47; padding: 10px 0">How we measured</a>
 <a href="#faq" style="color: #3A3F47; padding: 10px 0">FAQ</a>
 <a href="mailto:[CONTACT EMAIL]" style="color: #3A3F47; padding: 10px 0">[CONTACT EMAIL]</a>
 </div>
@@ -390,5 +425,37 @@ TrimWell
 </footer>
 
 </div>
+<script>
+(function () {
+  var root = document.getElementById('showcase');
+  var slides = root.querySelectorAll('.tw-slide'), dots = root.querySelectorAll('.tw-dot');
+  var toggle = document.getElementById('tw-toggle');
+  var index = 0, held = false;
+  var playing = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(i) {
+    index = i % slides.length;
+    slides.forEach(function (s, k) { s.classList.toggle('is-active', k === index); });
+    dots.forEach(function (d, k) { d.setAttribute('aria-current', k === index ? 'true' : 'false'); });
+  }
+  function setPlaying(on) { playing = on; toggle.textContent = on ? 'Pause' : 'Play'; }
+  setPlaying(playing);
+  toggle.addEventListener('click', function () { setPlaying(!playing); });
+  // Choosing a view stops the rotation, so it does not move on while being read.
+  dots.forEach(function (d, k) { d.addEventListener('click', function () { show(k); setPlaying(false); }); });
+  root.addEventListener('mouseenter', function () { held = true; });
+  root.addEventListener('mouseleave', function () { held = false; });
+  setInterval(function () { if (playing && !held) show(index + 1); }, Number(root.dataset.pace) || 6000);
+})();
+(function () {
+  var devs = document.getElementById('c-devs'), spend = document.getElementById('c-spend');
+  function money(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+  function update() {
+    var month = Math.max(0, Number(devs.value) || 0) * Math.max(0, Number(spend.value) || 0) * 0.10;
+    document.getElementById('c-month').textContent = money(month);
+    document.getElementById('c-year').textContent = money(month * 12);
+  }
+  devs.addEventListener('input', update); spend.addEventListener('input', update); update();
+})();
+</script>
 </body>
 </html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How we measured — TrimWell</title>
+<meta name="description" content="How TrimWell compares AI credits with and without the extension, and how we set our pilot targets.">
+<!-- PREVIEW BUILD: remove the next line when this becomes the public site -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7F7F4;color:#3A3F47;font:17px/1.55 'IBM Plex Sans',system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:32px 24px 96px}
+h1,h2,strong,th{color:#16181D}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.1;letter-spacing:-.025em;margin:40px 0 16px}
+h2{font-size:24px;line-height:1.2;margin:48px 0 12px}
+a{color:#0F6E66;font-weight:600}
+li{margin:8px 0}
+.wrap{overflow-x:auto;background:#FFF;border:1px solid #E2E2DC;border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid #E2E2DC;vertical-align:top}
+tr:last-child td{border-bottom:0}
+.cta{display:inline-flex;align-items:center;min-height:48px;box-sizing:border-box;padding:12px 24px;border-radius:8px;background:#0F6E66;color:#FFF;text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+<a href="index.html" style="display:inline-block;padding:10px 0">← TrimWell</a>
+<h1>How we measured</h1>
+<p>We gave an AI coding agent the same tasks with and without TrimWell, then compared the AI credits each run used. Your pilot asks the same question about your own work.</p>
+<h2>The test</h2>
+<ul>
+<li><strong>Same task, same model.</strong> Every task ran several times each way, because an agent never works exactly the same way twice.</li>
+<li><strong>Five coding tasks,</strong> in several languages including Python, C++, C# and Rust. Each ran in a fresh workspace in VS Code.</li>
+<li><strong>AI credits, not estimates.</strong> We compare credits used, the unit your budget is counted in.</li>
+<li><strong>Strongest setting.</strong> All results use TrimWell's strongest setting.</li>
+</ul>
+<h2>How many runs</h2>
+<div class="wrap"><table>
+<tr><th>Model</th><th>Coding runs</th><th>Pilot target</th><th>How sure we are</th></tr>
+<tr><td>Claude Opus 5.5</td><td>50</td><td>At least 12%</td><td>We measured 15%. The saving is statistically significant; its exact size needs more runs.</td></tr>
+<tr><td>Claude Sonnet 5.5</td><td>125</td><td>At least 10%</td><td>The target is an estimate. Measured savings are below it so far and not yet conclusive.</td></tr>
+<tr><td>Claude Haiku 5.5</td><td>About 500</td><td>At least 15%</td><td>We measured 15%, on an earlier TrimWell version. Our largest sample.</td></tr>
+</table></div>
+<h2>How we set the targets</h2>
+<p>For each model we add up the average credits of the five tasks, with and without TrimWell, and compare the totals. We then estimate what a team should see over many sessions. The targets are those estimates. They are goals for the pilot, not a guarantee, and single tasks vary.</p>
+<h2>How we check quality</h2>
+<p>We test the finished work with automated checks and independent AI reviewers. On Opus the reviewers did not know which runs used TrimWell, and the number of passes was the same with and without it. On Haiku, pass rates were within two percentage points. The latest Sonnet version passed all of its automated checks; it has not had a blind review.</p>
+<h2>What it does not cover</h2>
+<ul><li><strong>Web research.</strong> The targets are for coding. On Sonnet, web research cost more with TrimWell, so use your original model for it.</li><li><strong>Other models.</strong> We have targets only for the three Claude models above.</li><li><strong>Your code.</strong> These are our own internal tests. That is why the pilot measures your team.</li></ul>
+<h2>How your pilot is measured</h2>
+<p>We compare your usage report from the month before with the pilot period: AI credits per developer and per model, and the number of budget requests. We also look at how much work was done, so a quiet month does not look like a saving.</p>
+<p style="margin-top:32px"><a class="cta" href="index.html#pilot">Apply for the pilot</a></p>
+</main>
+</body>
+</html>
