@@ -249,7 +249,7 @@ TrimWell
 <li style="background: #FFFFFF; border: 1px solid #E2E2DC; border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
 <span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 8px; background: #0F6E66; color: #FFFFFF; font-weight: 600; display: inline-flex; align-items: center; justify-content: center">1</span>
 <h3 style="margin: 0; font-size: 21px">Install</h3>
-<p style="margin: 0; color: #3A3F47">Add TrimWell to VS Code. We help you with the setup.</p>
+<p style="margin: 0; color: #3A3F47">Add the TrimWell extension to VS Code.</p>
 </li>
 <li style="background: #FFFFFF; border: 1px solid #E2E2DC; border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
 <span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 8px; background: #0F6E66; color: #FFFFFF; font-weight: 600; display: inline-flex; align-items: center; justify-content: center">2</span>
@@ -306,24 +306,30 @@ TrimWell
 <p style="margin: 0; color: #3A3F47">TrimWell is pre-release software. We agree short written terms with each team before the pilot starts.</p>
 </div>
 
-<form aria-label="Pilot application" id="pilot-form" action="mailto:support@trimwell.dev?subject=TrimWell%20pilot%20application" method="post" enctype="text/plain" style="background: #FFFFFF; border: 1px solid #DADAD2; border-radius: 14px; padding: 32px; display: flex; flex-direction: column; gap: 18px">
-<div style="display: flex; flex-direction: column; gap: 6px">
-<label for="f-name" style="font-size: 14px; font-weight: 600">Name</label>
-<input id="f-name" name="name" type="text" required autocomplete="name" style="min-height: 44px; padding: 10px 12px; border: 1.5px solid #C9C9C1; border-radius: 8px; background: #FFFFFF; color: #16181D; box-sizing: border-box">
-</div>
-<div style="display: flex; flex-direction: column; gap: 6px">
-<label for="f-email" style="font-size: 14px; font-weight: 600">Work email</label>
-<input id="f-email" name="email" type="email" required autocomplete="email" style="min-height: 44px; padding: 10px 12px; border: 1.5px solid #C9C9C1; border-radius: 8px; background: #FFFFFF; color: #16181D; box-sizing: border-box">
-</div>
+<form id="pilot-form" aria-label="Pilot email" action="mailto:support@trimwell.dev?subject=TrimWell%20pilot" method="post" enctype="text/plain" autocomplete="off" style="background: #FFFFFF; border: 1px solid #DADAD2; border-radius: 14px; padding: 32px; display: flex; flex-direction: column; gap: 18px">
 <div style="display: flex; flex-direction: column; gap: 6px">
 <label for="f-team" style="font-size: 14px; font-weight: 600">Team size</label>
-<select id="f-team" name="team_size" style="min-height: 44px; padding: 10px 12px; border: 1.5px solid #C9C9C1; border-radius: 8px; background: #FFFFFF; color: #16181D">
-<option>1–10</option><option>11–50</option><option>51–200</option><option>200+</option>
+<select id="f-team" name="team_size" class="tw-in">
+<option value="">Choose (optional)</option><option>1–5</option><option>6–20</option><option>21–50</option><option>51+</option>
 </select>
 </div>
-<button type="submit" style="background: #0F6E66; color: #FFFFFF; border: 0; font-weight: 600; font-size: 16px; padding: 14px 24px; border-radius: 8px; min-height: 48px; cursor: pointer">Apply for the pilot</button>
-<p style="margin: 0; font-size: 14px; color: #3A3F47">We use these details only to reply and discuss a pilot. Please don't send code, prompts or confidential information. <a href="#privacy">Privacy</a></p>
-<p style="margin: 0; font-size: 14px; color: #555A63">The button opens a ready-made email in your mail app. Nothing is sent until you press send. No mail app? Write to <a href="mailto:support@trimwell.dev">support@trimwell.dev</a>.</p>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="f-model" style="font-size: 14px; font-weight: 600">Main AI models used</label>
+<select id="f-model" name="main_models" class="tw-in">
+<option value="">Choose (optional)</option><option>Mostly Sonnet</option><option>Mostly Opus</option><option>Mix of Sonnet and Opus</option><option>Other / not sure</option>
+</select>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="f-length" style="font-size: 14px; font-weight: 600">Preferred pilot length</label>
+<select id="f-length" name="pilot_length" class="tw-in">
+<option value="">Choose (optional)</option><option>2 weeks</option><option>3 weeks</option><option>4 weeks</option>
+</select>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px">
+<button type="submit" style="background: #0F6E66; color: #FFFFFF; border: 0; font: inherit; font-weight: 600; padding: 12px 24px; border-radius: 8px; min-height: 48px; cursor: pointer">Prepare email</button>
+<span style="font-size: 15px; color: #3A3F47">support@trimwell.dev</span>
+</div>
+<p style="margin: 0; font-size: 14px; color: #3A3F47">This opens an email for you to review. We receive nothing until you send it. Please don't add code, prompts or confidential information. <a href="#privacy">Privacy</a></p>
 </form>
 </div>
 </section>
@@ -374,10 +380,10 @@ TrimWell
 <section id="privacy" aria-labelledby="privacy-h" style="background: #FFFFFF; border-top: 1px solid #E2E2DC">
 <div style="max-width: 820px; margin: 0 auto; padding: 72px 24px 56px">
 <h2 id="privacy-h" style="margin: 0 0 20px; font-size: clamp(28px, 3.4vw, 40px); letter-spacing: -0.02em">Privacy</h2>
-<p style="margin: 0 0 16px; color: #3A3F47">TrimWell is an early-stage project run by Igor Tsimerman and Dima Meerovich in Israel. Contact: <a href="mailto:support@trimwell.dev">support@trimwell.dev</a>.</p>
-<p style="margin: 0 0 16px; color: #3A3F47">If you apply or email us, we use your name, work email, team size and message only to reply and discuss a pilot. Providing them is optional, but we can't reply without contact details. We don't sell them or use them for advertising.</p>
+<p style="margin: 0 0 16px; color: #3A3F47">TrimWell is an early-stage project run by its individual founders. Contact: <a href="mailto:support@trimwell.dev">support@trimwell.dev</a>. We introduce ourselves by name when we reply, or whenever you ask.</p>
+<p style="margin: 0 0 16px; color: #3A3F47">If you email us, we use your email address, form answers and message only to reply and discuss a pilot. Writing to us is optional. We don't sell this information or use it for advertising.</p>
 <p style="margin: 0 0 16px; color: #3A3F47">Google hosts this site, and Google and other providers handle our email. They may process this information, and your IP address, outside your country. This site sets no cookies or analytics of its own.</p>
-<p style="margin: 0 0 16px; color: #3A3F47">We delete applications within 12 months of our last contact. To see, correct or delete your information, email us.</p>
+<p style="margin: 0 0 16px; color: #3A3F47">We delete these emails within 12 months of our last contact. To see, correct or delete your information, email us.</p>
 </div>
 </section>
 
@@ -419,15 +425,14 @@ TrimWell
   devs.addEventListener('input', update); spend.addEventListener('input', update); update();
 })();
 (function () {
-  // The site has no server: the form opens a pre-filled email that the visitor sends.
+  // Nothing is sent or stored here: this only opens an email with the chosen answers.
   var form = document.getElementById('pilot-form');
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var lines = Array.prototype.filter.call(form.elements, function (el) { return el.name; }).map(function (el) {
-      var label = form.querySelector('label[for="' + el.id + '"]').firstChild.textContent.trim();
-      return label + ': ' + (el.value.trim() || '-');
+    var lines = Array.prototype.filter.call(form.querySelectorAll('select'), function (s) { return s.value; }).map(function (s) {
+      return form.querySelector('label[for="' + s.id + '"]').textContent + ': ' + s.value;
     });
-    window.location.href = form.getAttribute('action') + '&body=' + encodeURIComponent(lines.join('\r\n'));
+    window.location.href = form.getAttribute('action') + (lines.length ? '&body=' + encodeURIComponent(lines.join('\r\n')) : '');
   });
 })();
 </script>

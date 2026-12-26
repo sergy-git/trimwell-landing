@@ -3,7 +3,7 @@
 Single-file static page: `index.html`. Served by GitHub Pages from the repository root.
 
 - Preview build: `noindex` is set, so search engines skip it. Remove that line before going public.
-- The pilot form opens a pre-filled email to support@trimwell.dev, the only contact address on the site. It asks for name, work email and team size; the site has no server.
+- The pilot form has three optional dropdowns and opens a pre-filled email to support@trimwell.dev, the only contact address on the site. It sends and stores nothing itself.
 - `assets/`: tab icons and the link preview image (`og-image.png`). They are loaded from the site root.
 - Savings are always shown as a minus (fewer AI credits), never as extra budget.
 - `assets/fonts/`: IBM Plex, served from the site with its licence files. Do not load fonts from Google.
